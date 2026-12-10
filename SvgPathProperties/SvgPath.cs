@@ -579,7 +579,7 @@ namespace SvgPathProperties
                 var newSegments = ArcUtils.ToCurve(_cur[0], _cur[1], x, y, Convert.ToDouble(largeArcFlag), Convert.ToDouble(sweepFlag), rx, ry, angle);
                 if (newSegments.Count == 0)
                 {
-                    var l = new LineCommand(_cur[0], _cur[1], x, y);
+                    var l = new LineCommand(_cur[0], x, _cur[1], y);
                     Length += l.Length;
                     _commands.Add(l);
                 }

@@ -60,6 +60,29 @@ namespace SvgPathProperties.UnitTests
             properties.GetParts();
         }
 
+           [Fact]
+        public void Issue16_ZeroArc()
+        {
+            var def = "M 267 43 A 146 146 0 0 1 280 42 L 290 188 A 0 0 0 0 0 290 188 Z";
+            var properties = new SvgPath(def, unarc: true);
+            var parts = properties.Segments;
+
+            Assert.IsType<MoveCommand>(parts[0]);
+            Assert.Equal("M 267 43", parts[0].ToString());
+
+            Assert.IsType<BezierCommand>(parts[1]);
+            Assert.Equal("C 271.31627976915433 42.4732441314311 275.6539373305842 42.13957816516728 280.00000000000017 41.99999999999997", parts[1].ToString());
+
+            Assert.IsType<LineCommand>(parts[2]);
+            Assert.Equal("L 290 188", parts[2].ToString());
+
+            Assert.IsType<LineCommand>(parts[3]);
+            Assert.Equal("L 290 188", parts[3].ToString());
+
+            Assert.IsType<LineCommand>(parts[4]);
+            Assert.Equal("Z", parts[4].ToString());
+        }
+
         [Fact]
         public void TestingThGetPartsWithSimplePath_Fluent()
         {
